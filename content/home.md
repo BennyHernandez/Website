@@ -1,6 +1,25 @@
 ---
 portfolio:
   - crew:
+      - name: Madison Kidd
+        role: Co-Lighting Designer
+      - name: Keiana Richàrd-Bartolome
+        role: Director
+    date: 2026
+    photo:
+      - image: /uploaded-img/Miser2.jpg
+      - image: /uploaded-img/Miser1.jpg
+      - image: /uploaded-img/Miser11.jpg
+      - image: /uploaded-img/Miser9.jpg
+      - image: /uploaded-img/Miser13.jpg
+      - image: /uploaded-img/Miser12.jpg
+    grow: true
+    location: "California Repertory Company "
+    role: Lighting Designer
+    title: The Miser
+    type: Lighting Design
+    description: ""
+  - crew:
       - name: Carolina Montenegro
         role: Director
       - name: Turner Munch
@@ -21,7 +40,7 @@ portfolio:
         caption: The Escape
       - image: /uploaded-img/flashback.jpg
         caption: Flashback Scene
-    grow: true
+    grow: false
     location: "California Repertory Company "
     role: Lighting Designer
     title: Crabs In A Bucket
@@ -137,18 +156,6 @@ portfolio:
     description: Created lighting looks based on music, used busking techniques,
       created EOS effects, and managed spot operators. Credits include Holiday
       Show '24, Big Band '24, American Pops '24, and Big Band '23.
-  - grow: false
-    title: The Miser
-    type: Lighting Design
-    role: Lighting Designer
-    date: 2026
-    location: "California Repertory Company "
-    crew:
-      - name: Madison Kidd
-        role: Co-Lighting Designer
-      - name: Keiana Richàrd-Bartolome
-        role: Director
-    description: ""
   - crew: []
     date: 2024
     photo:
