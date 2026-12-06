@@ -6,24 +6,34 @@ import { QRCodeSVG } from "qrcode.react";
 
 export default function Card() {
 
-    const vCard = [
-    'BEGIN:VCARD',
-    'VERSION:3.0',
-    `FN:Benny Hernandez`,
-    `TITLE:Event Technician`,
-    `EMAIL:benny@bennyh.io`,
-    `TEL:+19164741334`,
-    `URL:https://www.bennyh.io`,
-    'END:VCARD',
-  ].join('\n');
-
   const [showQRCode, setShowQRCode] = useState(false);
 
   const toggleQRCode = () => {
     setShowQRCode(!showQRCode);
   };
 
-    const downloadVCard = () => {
+    const downloadVCard = async () => {
+        const response = await fetch("/img/Card.jpg");
+        if (!response.ok) throw new Error("Unable to load contact photo");
+
+        const bytes = new Uint8Array(await response.arrayBuffer());
+        let binary = "";
+        for (let offset = 0; offset < bytes.length; offset += 0x8000) {
+            binary += String.fromCharCode(...bytes.subarray(offset, offset + 0x8000));
+        }
+        const photoBase64 = btoa(binary);
+        const vCard = [
+            "BEGIN:VCARD",
+            "VERSION:3.0",
+            "FN:Benny Hernandez",
+            "TITLE:Event Technician",
+            "EMAIL:benny@bennyh.io",
+            "TEL:+19164741334",
+            "URL:https://www.bennyh.io",
+            `PHOTO;ENCODING=BASE64;TYPE=JPEG:${photoBase64}`,
+            "END:VCARD",
+        ].join("\n");
+
         const file = new Blob([vCard], { type: "text/vcard;charset=utf-8" });
         const url = URL.createObjectURL(file);
         const link = document.createElement("a");
