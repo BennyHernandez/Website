@@ -23,6 +23,16 @@ export default function Card() {
     setShowQRCode(!showQRCode);
   };
 
+    const downloadVCard = () => {
+        const file = new Blob([vCard], { type: "text/vcard;charset=utf-8" });
+        const url = URL.createObjectURL(file);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "Benny-Hernandez.vcf";
+        link.click();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    };
+
     return (
     <div className="flex flex-col min-h-screen overflow-clip">
         <main className="flex-1">
@@ -37,7 +47,7 @@ export default function Card() {
                 </div>
 
 
-                <LinkCard label="ADD CONTACT" href={`data:text/vcard;charset=utf-8,${encodeURIComponent(vCard)}`} className="md:hidden" >
+                <LinkCard label="ADD CONTACT" href="#" onClick={(event) => { event.preventDefault(); downloadVCard(); }} className="md:hidden" >
                     <UserPlus size={50} />
                 </LinkCard>
                 <LinkCard label="RESUME" href="https://www.bennyh.io/resume" >
@@ -61,9 +71,9 @@ export default function Card() {
     );
 }
 
-function LinkCard(props: { label: string; children: React.ReactNode; href: string; className?: string }) {
+function LinkCard(props: { label: string; children: React.ReactNode; href: string; className?: string; onClick?: (event: React.MouseEvent<HTMLAnchorElement>) => void }) {
     return (
-        <a href={props.href} target="_blank" rel="noopener noreferrer" className={`w-fit h-fit cursor-pointer ${props.className}`}>
+        <a href={props.href} onClick={props.onClick} target={props.onClick ? undefined : "_blank"} rel={props.onClick ? undefined : "noopener noreferrer"} className={`w-fit h-fit cursor-pointer ${props.className}`}>
             <div className="bg-black/50 w-80 h-18 flex items-center rounded-xl p-4 gap-5">
                 {props.children}
                 <h2 className="font-title text-white text-3xl w-full">{props.label}</h2>
