@@ -1,0 +1,73 @@
+'use client';
+import { Instagram, Linkedin, Mail, FileText, House, UserPlus } from "lucide-react";
+import { useState } from "react";
+import Image from "next/image";
+import { QRCodeSVG } from "qrcode.react";
+
+export default function Card() {
+
+    const vCard = [
+    'BEGIN:VCARD',
+    'VERSION:3.0',
+    `FN:Benny Hernandez`,
+    `TITLE:Event Technician`,
+    `EMAIL:benny@bennyh.io`,
+    `TEL:+19164741334`,
+    `URL:https://www.bennyh.io`,
+    'END:VCARD',
+  ].join('\n');
+
+  const [showQRCode, setShowQRCode] = useState(false);
+
+  const toggleQRCode = () => {
+    setShowQRCode(!showQRCode);
+  };
+
+    return (
+    <div className="flex flex-col min-h-screen overflow-clip">
+        <main className="flex-1">
+            <div className="flex flex-col items-center justify-center gap-5 p-10">
+                <div className="relative w-60 h-60 aspect-square rounded-xl overflow-hidden border-black/50 border-10 flex justify-center items-center" onClick={() => toggleQRCode()}>
+                    <Image src="/img/Card.jpg" alt="Benny Hernandez" fill />
+                    <QRCodeSVG value="https://www.bennyh.io/card" className={`w-full h-full p-4 z-999 transition-all duration-300 ${showQRCode ? "opacity-50" : "opacity-0"}`} />
+                </div>
+                <div className="text-center">
+                    <h1 className="font-title text-white text-4xl">BENNY HERNANDEZ</h1>
+                    <h2 className="font-title text-white text-xl">EVENT TECHNICIAN</h2>
+                </div>
+
+
+                <LinkCard label="ADD CONTACT" href={`data:text/vcard;charset=utf-8,${encodeURIComponent(vCard)}`} className="md:hidden" >
+                    <UserPlus size={50} />
+                </LinkCard>
+                <LinkCard label="RESUME" href="https://www.bennyh.io/resume" >
+                    <FileText size={50} />
+                </LinkCard>
+                <LinkCard label="INSTAGRAM" href="https://www.instagram.com/bennyy.hernandez" >
+                    <Instagram size={50} />
+                </LinkCard>
+                <LinkCard label="EMAIL" href="mailto:benny@bennyh.io" >
+                    <Mail size={50} />
+                </LinkCard>
+                <LinkCard label="LINKEDIN" href="https://www.linkedin.com/in/benny-h" >
+                    <Linkedin size={50} />
+                </LinkCard>
+                <LinkCard label="HOME PAGE" href="https://www.bennyh.io" >
+                    <House size={50} />
+                </LinkCard>
+            </div>
+        </main>
+    </div>
+    );
+}
+
+function LinkCard(props: { label: string; children: React.ReactNode; href: string; className?: string }) {
+    return (
+        <a href={props.href} target="_blank" rel="noopener noreferrer" className={`w-fit h-fit cursor-pointer ${props.className}`}>
+            <div className="bg-black/50 w-80 h-18 flex items-center rounded-xl p-4 gap-5">
+                {props.children}
+                <h2 className="font-title text-white text-3xl w-full">{props.label}</h2>
+            </div>
+        </a>
+    );
+}
