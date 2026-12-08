@@ -5,6 +5,8 @@ portfolio:
         role: Co-Lighting Designer
       - name: Keiana Richàrd-Bartolome
         role: Director
+      - name: Matthew Quady
+        role: Assistant Director
     date: 2026
     photo:
       - image: /uploaded-img/Miser2.jpg
